@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <title>TypeTasks — Daymark Task Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <a class="brand" href="#" aria-label="TypeTasks home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>typetasks<span class="brand-period">.</span></span>
+        </a>
+        <p class="edition">YOUR DAILY TASK STUDIO</p>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">MAKE ROOM FOR WHAT MATTERS</p>
+        <h1 id="page-title">A little more <em>done.</em></h1>
+        <p class="intro-copy">Gather your next steps in one calm, clear place.</p>
+      </section>
+
+      <section class="workspace" aria-label="Task workspace">
+        <form id="task-form" class="composer">
+          <label class="sr-only" for="title">Task title</label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="What needs your attention?"
+            autocomplete="off"
+            required
+          />
+          <label class="sr-only" for="new-status">Starting status</label>
+          <select id="new-status" name="status">
+            <option value="todo">To do</option>
+            <option value="in-progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+          <button class="add-button" type="submit">
+            <span aria-hidden="true">+</span> Add
+          </button>
+        </form>
+
+        <div class="list-heading">
+          <h2>Your list</h2>
+          <span class="list-note">SMALL STEPS COUNT</span>
+        </div>
+
+        <nav class="filters" aria-label="Filter tasks">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" type="button" data-filter="todo" aria-pressed="false">To do</button>
+          <button class="filter-chip" type="button" data-filter="in-progress" aria-pressed="false">In progress</button>
+          <button class="filter-chip" type="button" data-filter="done" aria-pressed="false">Done</button>
+        </nav>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </section>
+
+      <footer class="footer-note">
+        <span class="footer-spark" aria-hidden="true">✳</span>
+        Progress, at your own pace.
+      </footer>
+    </main>
+  </body>
+</html>
